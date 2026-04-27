@@ -10,7 +10,16 @@ REGIONS = ("ERCOT", "CAISO", "PJM")
 
 
 def data_dir() -> Path:
-    return Path(os.environ.get("DATA_DIR", Path(__file__).resolve().parents[2] / "data"))
+    env = os.environ.get("DATA_DIR")
+    if env:
+        return Path(env)
+    here = Path(__file__).resolve()
+    # Walk up looking for a sibling "data" directory; fall back to /app/data.
+    for ancestor in [here.parent, *here.parents]:
+        candidate = ancestor / "data"
+        if candidate.exists():
+            return candidate
+    return Path("/app/data")
 
 
 def load_region(region: str, horizon_hours: int = 168) -> pd.DataFrame:

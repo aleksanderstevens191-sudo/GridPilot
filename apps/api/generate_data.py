@@ -117,5 +117,9 @@ def generate(out_dir: Path) -> None:
 if __name__ == "__main__":
     import os
 
-    target = Path(os.environ.get("DATA_DIR", Path(__file__).resolve().parents[2] / "data"))
+    env = os.environ.get("DATA_DIR")
+    if env:
+        target = Path(env)
+    else:
+        target = Path(__file__).resolve().parents[2] / "data"
     generate(target)
