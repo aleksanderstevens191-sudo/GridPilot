@@ -1,0 +1,24 @@
+# Render Blueprint for the GridPilot API.
+#
+# To deploy:
+#   1. Push this repo to GitHub.
+#   2. On Render: New → Blueprint → connect this repo.
+#   3. Render reads this file and provisions the service.
+#
+# The container auto-generates sample data on first boot if the data
+# volume is empty, so no extra setup is needed.
+services:
+  - type: web
+    name: gridpilot-api
+    runtime: docker
+    plan: starter
+    rootDir: apps/api
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: DATA_DIR
+        value: /app/data
+      - key: PYTHONUNBUFFERED
+        value: "1"

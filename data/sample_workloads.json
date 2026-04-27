@@ -1,0 +1,145 @@
+[
+  {
+    "id": "preset-mixed-fleet",
+    "title": "Mixed AI fleet (5 jobs)",
+    "description": "Realistic data-center mix: large training run, batch inference, finetune, eval, ETL.",
+    "capacity_gpus": 256,
+    "horizon_hours": 168,
+    "alpha_cost": 0.6,
+    "beta_carbon": 0.4,
+    "workloads": [
+      {
+        "id": "j1",
+        "name": "Llama-style pretraining (long)",
+        "gpus_required": 128,
+        "hours_required": 36,
+        "earliest_start_hour": 0,
+        "deadline_hour": 96,
+        "priority": 4,
+        "flexible": true
+      },
+      {
+        "id": "j2",
+        "name": "Batch inference - product embeddings",
+        "gpus_required": 32,
+        "hours_required": 8,
+        "earliest_start_hour": 0,
+        "deadline_hour": 48,
+        "priority": 2,
+        "flexible": true
+      },
+      {
+        "id": "j3",
+        "name": "LoRA finetune - support agent",
+        "gpus_required": 16,
+        "hours_required": 12,
+        "earliest_start_hour": 12,
+        "deadline_hour": 72,
+        "priority": 3,
+        "flexible": true
+      },
+      {
+        "id": "j4",
+        "name": "Nightly eval suite",
+        "gpus_required": 24,
+        "hours_required": 6,
+        "earliest_start_hour": 24,
+        "deadline_hour": 96,
+        "priority": 2,
+        "flexible": true
+      },
+      {
+        "id": "j5",
+        "name": "Daily ETL + feature pipeline",
+        "gpus_required": 8,
+        "hours_required": 4,
+        "earliest_start_hour": 0,
+        "deadline_hour": 24,
+        "priority": 1,
+        "flexible": true
+      }
+    ]
+  },
+  {
+    "id": "preset-deadline-pressure",
+    "title": "Deadline pressure (3 jobs, tight)",
+    "description": "Tight windows — exercises SLA preservation under capacity pressure.",
+    "capacity_gpus": 128,
+    "horizon_hours": 72,
+    "alpha_cost": 0.5,
+    "beta_carbon": 0.5,
+    "workloads": [
+      {
+        "id": "j1",
+        "name": "Customer-facing model refresh",
+        "gpus_required": 64,
+        "hours_required": 18,
+        "earliest_start_hour": 0,
+        "deadline_hour": 36,
+        "priority": 5,
+        "flexible": true
+      },
+      {
+        "id": "j2",
+        "name": "Backfill embeddings",
+        "gpus_required": 48,
+        "hours_required": 14,
+        "earliest_start_hour": 0,
+        "deadline_hour": 48,
+        "priority": 3,
+        "flexible": true
+      },
+      {
+        "id": "j3",
+        "name": "Eval harness",
+        "gpus_required": 32,
+        "hours_required": 8,
+        "earliest_start_hour": 12,
+        "deadline_hour": 60,
+        "priority": 2,
+        "flexible": true
+      }
+    ]
+  },
+  {
+    "id": "preset-carbon-focus",
+    "title": "Carbon-first policy",
+    "description": "Carbon weighting dominates — see how schedules slide into solar/wind windows.",
+    "capacity_gpus": 320,
+    "horizon_hours": 168,
+    "alpha_cost": 0.2,
+    "beta_carbon": 0.8,
+    "workloads": [
+      {
+        "id": "j1",
+        "name": "Climate research training run",
+        "gpus_required": 96,
+        "hours_required": 30,
+        "earliest_start_hour": 0,
+        "deadline_hour": 120,
+        "priority": 3,
+        "flexible": true
+      },
+      {
+        "id": "j2",
+        "name": "Image generation backfill",
+        "gpus_required": 48,
+        "hours_required": 16,
+        "earliest_start_hour": 0,
+        "deadline_hour": 96,
+        "priority": 2,
+        "flexible": true
+      },
+      {
+        "id": "j3",
+        "name": "Vector index rebuild",
+        "gpus_required": 24,
+        "hours_required": 10,
+        "earliest_start_hour": 0,
+        "deadline_hour": 72,
+        "priority": 2,
+        "flexible": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: #0a0a0a;
+  color: #e5e7eb;
+  -webkit-font-smoothing: antialiased;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #2a2a30; border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: #3a3a42; }
+::-webkit-scrollbar-track { background: transparent; }
+
+@layer components {
+  .panel {
+    @apply bg-panel border border-border rounded-xl;
+  }
+  .label {
+    @apply text-xs uppercase tracking-wider text-muted;
+  }
+  .kpi-value {
+    @apply text-3xl font-semibold text-white;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition;
+  }
+  .btn-primary {
+    @apply btn bg-accent text-black hover:bg-accentSoft;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-gray-300 hover:bg-white/5 border border-border;
+  }
+  .input {
+    @apply w-full bg-black/40 border border-border rounded-md px-3 py-2 text-sm
+           text-white placeholder:text-muted focus:outline-none focus:border-accent;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md
+           text-[11px] font-medium border;
+  }
+}
