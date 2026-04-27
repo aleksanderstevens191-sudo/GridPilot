@@ -2,6 +2,8 @@
 
 > **A Fluxera prototype.** GridPilot is an energy-aware scheduling engine for flexible AI workloads. It simulates how data centers can shift GPU jobs into lower-cost and lower-carbon grid windows while preserving SLA deadlines.
 
+**🟢 Live demo: https://gridpilot-sandy.vercel.app**
+
 [![Solver](https://img.shields.io/badge/solver-OR--Tools%20CP--SAT-4285F4)]()
 [![Backend](https://img.shields.io/badge/backend-FastAPI-009688)]()
 [![Frontend](https://img.shields.io/badge/frontend-Next.js%2014-000000)]()
