@@ -11,7 +11,7 @@ services:
   - type: web
     name: gridpilot-api
     runtime: docker
-    plan: starter
+    plan: free
     rootDir: apps/api
     dockerfilePath: ./Dockerfile
     dockerContext: .
